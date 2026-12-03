@@ -1,0 +1,187 @@
+============================================================
+      学生信息管理系统 —— 自动演示（--demo，Spring 容器托管）
+============================================================
+
+【1】查询全部
+---- 查询结果：共 6 条 ----
+[
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":1,
+		"major":"1001",
+		"name":"张华",
+		"school":"101",
+		"sex":"1",
+		"status":"1",
+		"studentId":"20230101",
+		"timeofEnrollment":"2020-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":2,
+		"major":"1002",
+		"name":"李娜",
+		"school":"101",
+		"sex":"0",
+		"status":"1",
+		"studentId":"20230102",
+		"timeofEnrollment":"2020-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":3,
+		"major":"1003",
+		"name":"王强",
+		"school":"102",
+		"sex":"1",
+		"status":"1",
+		"studentId":"20230201",
+		"timeofEnrollment":"2021-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":4,
+		"major":"1004",
+		"name":"张伟",
+		"school":"103",
+		"sex":"1",
+		"status":"2",
+		"studentId":"20230202",
+		"timeofEnrollment":"2021-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":5,
+		"major":"1001",
+		"name":"陈静",
+		"school":"101",
+		"sex":"0",
+		"status":"1",
+		"studentId":"20240101",
+		"timeofEnrollment":"2022-09-01"
+	},
+	{
+		"createBy":"admkin",
+		"createTime":"2026-11-03",
+		"id":6,
+		"major":"1003",
+		"name":"张三",
+		"school":"101",
+		"sex":"1",
+		"status":"0",
+		"studentId":"20240103",
+		"timeofEnrollment":"2022-09-01"
+	}
+]
+
+【2】多条件组合查询：专业 = 1001
+---- 组合查询结果：共 2 条 ----
+[
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":1,
+		"major":"1001",
+		"name":"张华",
+		"school":"101",
+		"sex":"1",
+		"status":"1",
+		"studentId":"20230101",
+		"timeofEnrollment":"2020-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":5,
+		"major":"1001",
+		"name":"陈静",
+		"school":"101",
+		"sex":"0",
+		"status":"1",
+		"studentId":"20240101",
+		"timeofEnrollment":"2022-09-01"
+	}
+]
+
+【3】多条件组合查询：姓名含「张」且性别 = 1
+---- 组合查询结果：共 3 条 ----
+[
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":1,
+		"major":"1001",
+		"name":"张华",
+		"school":"101",
+		"sex":"1",
+		"status":"1",
+		"studentId":"20230101",
+		"timeofEnrollment":"2020-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":4,
+		"major":"1004",
+		"name":"张伟",
+		"school":"103",
+		"sex":"1",
+		"status":"2",
+		"studentId":"20230202",
+		"timeofEnrollment":"2021-09-01"
+	},
+	{
+		"createBy":"admkin",
+		"createTime":"2026-11-03",
+		"id":6,
+		"major":"1003",
+		"name":"张三",
+		"school":"101",
+		"sex":"1",
+		"status":"0",
+		"studentId":"20240103",
+		"timeofEnrollment":"2022-09-01"
+	}
+]
+
+【4】新增一条学生记录
+新增成功，受影响行数 = 1，新主键 = 24
+
+【5】按 id 查询刚插入的记录
+{
+	"createBy":"admin",
+	"createTime":"2026-11-14",
+	"id":24,
+	"major":"1001",
+	"name":"演示同学",
+	"school":"101",
+	"sex":"1",
+	"status":"1",
+	"studentId":"20261888",
+	"timeofEnrollment":"2026-09-01"
+}
+
+【6】修改刚插入的记录：状态改为 2（休学）
+受影响行数 = 1
+修改后：{
+	"createBy":"admin",
+	"createTime":"2026-11-14",
+	"id":24,
+	"major":"1001",
+	"name":"演示同学",
+	"school":"101",
+	"sex":"1",
+	"status":"2",
+	"studentId":"20261888",
+	"timeofEnrollment":"2026-09-01"
+}
+
+【7】删除刚插入的记录
+删除成功，再次查询结果：null
+
+演示结束。

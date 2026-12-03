@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 学生信息的映射文件：namespace 与 StudentMapper 接口全限定名一致 -->
+<mapper namespace="usts.tp.cs2026.mapper.StudentMapper">
+
+    <resultMap id="BaseResultMap" type="usts.tp.cs2026.entity.Student">
+        <id property="id" column="id" jdbcType="INTEGER"/>
+        <result property="studentId" column="student_id" jdbcType="VARCHAR"/>
+        <result property="name" column="name" jdbcType="VARCHAR"/>
+        <result property="sex" column="sex" jdbcType="VARCHAR"/>
+        <result property="major" column="major" jdbcType="VARCHAR"/>
+        <result property="school" column="school" jdbcType="VARCHAR"/>
+        <result property="timeofEnrollment" column="timeofEnrollment" jdbcType="DATE"/>
+        <result property="status" column="status" jdbcType="VARCHAR"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="createTime" column="create_time" jdbcType="DATE"/>
+    </resultMap>
+
+    <!-- 列名清单，避免各处重复书写 -->
+    <sql id="Base_Column_List">
+        id, student_id, name, sex, major, school,
+        timeofEnrollment, status, create_by, create_time
+    </sql>
+
+    <!-- 1. 根据 id 查询 -->
+    <select id="selectById" parameterType="int" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from t_student
+        where id = #{id}
+    </select>
+
+    <!-- 2. 根据学号查询（学号唯一） -->
+    <select id="selectByStudentId" parameterType="string" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from t_student
+        where student_id = #{studentId}
+    </select>
+
+    <!--
+      3. 多条件组合查询：
+         入参 Student 的哪些字段有值，就按哪些字段过滤，条件之间是 AND 关系；
+         学号与姓名走模糊匹配，其余走精确匹配；全部为空时等价于查询全部。
+    -->
+    <select id="select" parameterType="usts.tp.cs2026.entity.Student" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from t_student
+        <where>
+            <if test="id != null">
+                and id = #{id}
+            </if>
+            <if test="studentId != null and studentId != ''">
+                and student_id like concat('%', #{studentId}, '%')
+            </if>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="sex != null and sex != ''">
+                and sex = #{sex}
+            </if>
+            <if test="major != null and major != ''">
+                and major = #{major}
+            </if>
+            <if test="school != null and school != ''">
+                and school = #{school}
+            </if>
+            <if test="timeofEnrollment != null and timeofEnrollment != ''">
+                and timeofEnrollment = #{timeofEnrollment}
+            </if>
+            <if test="status != null and status != ''">
+                and status = #{status}
+            </if>
+        </where>
+        order by id
+    </select>
+
+    <!-- 4. 新增（主键自增回填到入参对象的 id 上） -->
+    <insert id="add" parameterType="usts.tp.cs2026.entity.Student"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into t_student
+        (student_id, name, sex, major, school,
+         timeofEnrollment, status, create_by, create_time)
+        values
+        (#{studentId}, #{name}, #{sex}, #{major}, #{school},
+         #{timeofEnrollment}, #{status}, #{createBy}, #{createTime})
+    </insert>
+
+    <!--
+      5. 局部更新：只更新本次传了值的字段。
+         末尾的 id = #{id} 保证 <set> 内永远不为空，避免出现语法错误的 SQL。
+    -->
+    <update id="update" parameterType="usts.tp.cs2026.entity.Student">
+        update t_student
+        <set>
+            <if test="studentId != null and studentId != ''">student_id = #{studentId},</if>
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="sex != null and sex != ''">sex = #{sex},</if>
+            <if test="major != null and major != ''">major = #{major},</if>
+            <if test="school != null and school != ''">school = #{school},</if>
+            <if test="timeofEnrollment != null and timeofEnrollment != ''">timeofEnrollment = #{timeofEnrollment},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="createBy != null and createBy != ''">create_by = #{createBy},</if>
+            <if test="createTime != null and createTime != ''">create_time = #{createTime},</if>
+            id = #{id}
+        </set>
+        where id = #{id}
+    </update>
+
+    <!-- 6. 删除 -->
+    <delete id="delete" parameterType="Integer">
+        delete
+        from t_student
+        where id = #{id}
+    </delete>
+
+</mapper>

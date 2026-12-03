@@ -1,0 +1,307 @@
+============================================================
+ Spring 容器已启动，容器中的 Bean 如下：
+   - org.springframework.context.support.PropertySourcesPlaceholderConfigurer#0  ->  class org.springframework.context.support.PropertySourcesPlaceholderConfigurer
+   - dataSource  ->  class org.apache.commons.dbcp2.BasicDataSource
+   - sqlSessionFactory  ->  class org.apache.ibatis.session.defaults.DefaultSqlSessionFactory
+   - org.mybatis.spring.mapper.MapperScannerConfigurer#0  ->  class org.mybatis.spring.mapper.MapperScannerConfigurer
+   - aService  ->  class usts.tp.cs2026.service.impl.AServiceImpl
+   - studentService  ->  class usts.tp.cs2026.service.impl.StudentServiceImpl
+   - org.springframework.context.annotation.internalConfigurationAnnotationProcessor  ->  class org.springframework.context.annotation.ConfigurationClassPostProcessor
+   - org.springframework.context.annotation.internalAutowiredAnnotationProcessor  ->  class org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor
+   - org.springframework.context.event.internalEventListenerProcessor  ->  class org.springframework.context.event.EventListenerMethodProcessor
+   - org.springframework.context.event.internalEventListenerFactory  ->  class org.springframework.context.event.DefaultEventListenerFactory
+   - aDao  ->  interface usts.tp.cs2026.mapper.AMapper
+   - studentDao  ->  interface usts.tp.cs2026.mapper.StudentMapper
+============================================================
+
+========================== 示例1 ======================
+aService 的实现类：usts.tp.cs2026.service.impl.AServiceImpl
+查询 t_a 全部记录（7 条）：
+[
+	{
+		"id":1,
+		"name":"mybatis"
+	},
+	{
+		"id":2,
+		"name":"hello"
+	},
+	{
+		"id":6,
+		"name":"张三"
+	},
+	{
+		"id":7,
+		"name":"李四"
+	},
+	{
+		"id":8,
+		"name":"王五"
+	},
+	{
+		"id":9,
+		"name":"赵六"
+	},
+	{
+		"id":14,
+		"name":"孙七"
+	}
+]
+Dao 层 Bean aDao 的类型：jdk.proxy3.$Proxy38（MyBatis 为 AMapper 生成的代理对象）
+
+========================== 示例2 ======================
+studentService 的实现类：usts.tp.cs2026.service.impl.StudentServiceImpl
+
+【1】查询全部学生
+---- 查询结果：共 6 条 ----
+[
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":1,
+		"major":"1001",
+		"name":"张华",
+		"school":"101",
+		"sex":"1",
+		"status":"1",
+		"studentId":"20230101",
+		"timeofEnrollment":"2020-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":2,
+		"major":"1002",
+		"name":"李娜",
+		"school":"101",
+		"sex":"0",
+		"status":"1",
+		"studentId":"20230102",
+		"timeofEnrollment":"2020-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":3,
+		"major":"1003",
+		"name":"王强",
+		"school":"102",
+		"sex":"1",
+		"status":"1",
+		"studentId":"20230201",
+		"timeofEnrollment":"2021-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":4,
+		"major":"1004",
+		"name":"张伟",
+		"school":"103",
+		"sex":"1",
+		"status":"2",
+		"studentId":"20230202",
+		"timeofEnrollment":"2021-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":5,
+		"major":"1001",
+		"name":"陈静",
+		"school":"101",
+		"sex":"0",
+		"status":"1",
+		"studentId":"20240101",
+		"timeofEnrollment":"2022-09-01"
+	},
+	{
+		"createBy":"admkin",
+		"createTime":"2026-11-03",
+		"id":6,
+		"major":"1003",
+		"name":"张三",
+		"school":"101",
+		"sex":"1",
+		"status":"0",
+		"studentId":"20240103",
+		"timeofEnrollment":"2022-09-01"
+	}
+]
+
+【2】组合查询：专业编码 = 1001
+---- 组合查询结果：共 2 条 ----
+[
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":1,
+		"major":"1001",
+		"name":"张华",
+		"school":"101",
+		"sex":"1",
+		"status":"1",
+		"studentId":"20230101",
+		"timeofEnrollment":"2020-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":5,
+		"major":"1001",
+		"name":"陈静",
+		"school":"101",
+		"sex":"0",
+		"status":"1",
+		"studentId":"20240101",
+		"timeofEnrollment":"2022-09-01"
+	}
+]
+
+【3】组合查询：姓名含「张」且性别 = 1
+---- 组合查询结果：共 3 条 ----
+[
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":1,
+		"major":"1001",
+		"name":"张华",
+		"school":"101",
+		"sex":"1",
+		"status":"1",
+		"studentId":"20230101",
+		"timeofEnrollment":"2020-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":4,
+		"major":"1004",
+		"name":"张伟",
+		"school":"103",
+		"sex":"1",
+		"status":"2",
+		"studentId":"20230202",
+		"timeofEnrollment":"2021-09-01"
+	},
+	{
+		"createBy":"admkin",
+		"createTime":"2026-11-03",
+		"id":6,
+		"major":"1003",
+		"name":"张三",
+		"school":"101",
+		"sex":"1",
+		"status":"0",
+		"studentId":"20240103",
+		"timeofEnrollment":"2022-09-01"
+	}
+]
+
+【4】组合查询：学院编码 = 101 且状态 = 1
+---- 组合查询结果：共 3 条 ----
+[
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":1,
+		"major":"1001",
+		"name":"张华",
+		"school":"101",
+		"sex":"1",
+		"status":"1",
+		"studentId":"20230101",
+		"timeofEnrollment":"2020-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":2,
+		"major":"1002",
+		"name":"李娜",
+		"school":"101",
+		"sex":"0",
+		"status":"1",
+		"studentId":"20230102",
+		"timeofEnrollment":"2020-09-01"
+	},
+	{
+		"createBy":"admin",
+		"createTime":"2026-10-15",
+		"id":5,
+		"major":"1001",
+		"name":"陈静",
+		"school":"101",
+		"sex":"0",
+		"status":"1",
+		"studentId":"20240101",
+		"timeofEnrollment":"2022-09-01"
+	}
+]
+
+【5】按学号查询：20230101
+{
+	"createBy":"admin",
+	"createTime":"2026-10-15",
+	"id":1,
+	"major":"1001",
+	"name":"张华",
+	"school":"101",
+	"sex":"1",
+	"status":"1",
+	"studentId":"20230101",
+	"timeofEnrollment":"2020-09-01"
+}
+
+【6】新增一条学生记录
+新增成功，受影响行数 = 1，回填的主键 id = 23
+{
+	"createBy":"TestApp",
+	"createTime":"2026-11-14",
+	"id":23,
+	"major":"1001",
+	"name":"测试同学",
+	"school":"101",
+	"sex":"1",
+	"status":"1",
+	"studentId":"20261999",
+	"timeofEnrollment":"2026-09-01"
+}
+
+【7】按 id 查询刚插入的记录
+{
+	"createBy":"TestApp",
+	"createTime":"2026-11-14",
+	"id":23,
+	"major":"1001",
+	"name":"测试同学",
+	"school":"101",
+	"sex":"1",
+	"status":"1",
+	"studentId":"20261999",
+	"timeofEnrollment":"2026-09-01"
+}
+
+【8】修改刚插入的记录：状态改为 2（休学）
+受影响行数 = 1
+修改后：{
+	"createBy":"TestApp",
+	"createTime":"2026-11-14",
+	"id":23,
+	"major":"1001",
+	"name":"测试同学",
+	"school":"101",
+	"sex":"1",
+	"status":"2",
+	"studentId":"20261999",
+	"timeofEnrollment":"2026-09-01"
+}
+
+【9】删除刚插入的记录
+删除成功
+再次查询：null
+
+============================================================
+ 测试结束。
+============================================================

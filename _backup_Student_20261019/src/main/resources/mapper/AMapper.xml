@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="usts.tp.cs2026.mapper.AMapper">
+
+    <insert id="insert" parameterType="A" useGeneratedKeys="true" keyProperty="id">
+        insert into a (name)
+        values (#{name})
+    </insert>
+
+    <delete id="deleteById" parameterType="int">
+        delete from a
+        where id = #{id}
+    </delete>
+
+    <update id="update" parameterType="A">
+        update a
+        set name = #{name}
+        where id = #{id}
+    </update>
+
+    <select id="selectById" parameterType="int" resultType="A">
+        select id, name
+        from a
+        where id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="A">
+        select id, name
+        from a
+    </select>
+</mapper>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://www.springframework.org/schema/context
+       http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- ============================================================
+         1、读取数据库配置文件 dbconfig.properties
+         文件中的键值可在下面用 ${key} 引用
+         ============================================================ -->
+    <context:property-placeholder location="classpath:dbconfig.properties"/>
+
+    <!-- ============================================================
+         2、配置数据源（commons-dbcp2 连接池）
+         数据源由 Spring 容器创建，MyBatis 不再自己管理连接
+         ============================================================ -->
+    <bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource">
+        <!-- 数据库驱动程序 -->
+        <property name="driverClassName" value="${dbDriver}"/>
+        <!-- 连接数据库的 url -->
+        <property name="url"
+                  value="jdbc:${dbDataBase}://${dbHost}:${dbPort}/${defaultDB}?useUnicode=true&amp;characterEncoding=utf8&amp;serverTimezone=Asia/Shanghai&amp;useSSL=false"/>
+        <!-- 连接数据库的用户名 -->
+        <property name="username" value="${dbUserName}"/>
+        <!-- 连接数据库的密码 -->
+        <property name="password" value="${dbPassword}"/>
+        <!-- 最大连接数 -->
+        <property name="maxTotal" value="${jdbc.maxTotal}"/>
+        <!-- 最大空闲连接 -->
+        <property name="maxIdle" value="${jdbc.maxIdle}"/>
+        <!-- 最小空闲连接 -->
+        <property name="minIdle" value="${jdbc.minIdle}"/>
+        <!-- 初始化连接数 -->
+        <property name="initialSize" value="${jdbc.initialSize}"/>
+    </bean>
+
+    <!-- ============================================================
+         3、配置 MyBatis 工厂 SqlSessionFactory
+         Spring 容器负责创建 SqlSessionFactory，进而由 SqlSessionTemplate
+         管理 SqlSession 的打开、提交与关闭（实验二的核心：SqlSession 交给 Spring）
+         ============================================================ -->
+    <bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+        <!-- 注入数据源 -->
+        <property name="dataSource" ref="dataSource"/>
+        <!-- 指定 MyBatis 核心配置文件位置（别名、设置、mapper 文件路径都在里面） -->
+        <property name="configLocation" value="classpath:mybatis-config.xml"/>
+    </bean>
+
+    <!-- ============================================================
+         4、配置 mapper 扫描器
+         扫描 usts.tp.cs2026.mapper 包下的接口（AMapper / StudentMapper），
+         为它们生成代理实现并注册成 Spring Bean，Bean 名取接口上
+         @Repository("xxx") 中指定的名字（aDao / studentDao）
+         ============================================================ -->
+    <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+        <property name="basePackage" value="usts.tp.cs2026.mapper"/>
+    </bean>
+
+    <!-- ============================================================
+         5、配置扫描 Bean 的位置
+         扫描 usts.tp.cs2026 及其子包下带 @Service / @Repository / @Component
+         等注解的类（如 StudentServiceImpl、AServiceImpl）
+         ============================================================ -->
+    <context:component-scan base-package="usts.tp.cs2026"/>
+
+</beans>

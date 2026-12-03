@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/mvc
+           http://www.springframework.org/schema/mvc/spring-mvc.xsd">
+
+    <!-- 1. 配置自动扫描位置 -->
+    <context:component-scan base-package="usts.tp.cs2026" />
+
+    <!-- 2. 静态资源(js、image等)的访问不拦截 -->
+    <mvc:default-servlet-handler/>
+
+    <!-- 3. 配置注解驱动 -->
+    <mvc:annotation-driven/>
+
+    <!-- 4. 视图解析器的相关配置 -->
+    <bean id="jspViewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="viewClass" value="org.springframework.web.servlet.view.JstlView"/>
+        <property name="prefix" value="/WEB-INF/views/"/>
+        <property name="suffix" value=".jsp"/>
+    </bean>
+
+    <!-- 5. 读取数据库配置文件dbconfig.properties -->
+    <context:property-placeholder location="classpath:dbconfig.properties"/>
+
+    <!-- 6. 配置DataSource(数据源)，使用DBCP2连接池 -->
+    <bean id="dataSource" class="org.apache.commons.dbcp2.BasicDataSource">
+        <!-- 数据库驱动程序 -->
+        <property name="driverClassName" value="${jdbc.driver}" />
+        <!-- 连接数据库的url -->
+        <property name="url" value="jdbc:${dbDataBase}://${dbHost}:${dbPort}/${defaultDB}?useSSL=true&amp;serverTimezone=GMT"/>
+        <!-- 连接数据库的用户名 -->
+        <property name="username" value="${jdbc.username}" />
+        <!-- 连接数据库的密码 -->
+        <property name="password" value="${jdbc.password}" />
+        <!-- 最大连接数 -->
+        <property name="maxTotal" value="${jdbc.maxTotal}" />
+        <!-- 最大空闲连接 -->
+        <property name="maxIdle" value="${jdbc.maxIdle}" />
+        <!-- 初始化连接数 -->
+        <property name="initialSize" value="${jdbc.initialSize}" />
+    </bean>
+
+    <!-- 7. 配置MyBatis工厂SqlSessionFactory，完成与Spring的整合 -->
+    <bean id="sqlSessionFactory"
+          class="org.mybatis.spring.SqlSessionFactoryBean">
+        <!-- 注入数据源 -->
+        <property name="dataSource" ref="dataSource" />
+        <!-- 指定MyBatis核心配置文件位置 -->
+        <property name="configLocation" value="classpath:mybatis/mybatis-config.xml" />
+        <!-- 配置MyBatis mapper文件位置 -->
+        <property name="mapperLocations" value="classpath*:mapper/*.xml"/>
+    </bean>
+
+    <!-- 8. 配置mapper扫描器接口，指定扫描的包 -->
+    <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+        <property name="basePackage" value="usts.tp.cs2026.mapper"/>
+    </bean>
+
+</beans>

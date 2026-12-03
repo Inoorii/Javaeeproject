@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+
+    <!-- 加载类路径下的属性文件（数据库连接配置） -->
+    <properties resource="db.properties"/>
+
+    <settings>
+        <!-- 打印查询语句：实验时想看到 SQL 可改成 STDOUT_LOGGING -->
+        <setting name="logImpl" value="NO_LOGGING"/>
+        <!-- 开启下划线转驼峰（本项目用显式 resultMap 映射，此项不影响结果） -->
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+    </settings>
+
+    <!-- 实体类别名，XML 中可直接写 A / Student -->
+    <typeAliases>
+        <package name="usts.tp.cs2026.entity"/>
+    </typeAliases>
+
+    <!-- 环境配置 -->
+    <environments default="development">
+        <environment id="development">
+            <transactionManager type="JDBC"/>
+            <!-- 数据库连接相关配置，取自 db.properties -->
+            <dataSource type="POOLED">
+                <property name="driver" value="${mysql.driver}"/>
+                <property name="url" value="${mysql.url}"/>
+                <property name="username" value="${mysql.username}"/>
+                <property name="password" value="${mysql.password}"/>
+            </dataSource>
+        </environment>
+    </environments>
+
+    <!-- mapping 文件路径配置 -->
+    <mappers>
+        <!-- 作业主体：学生信息表的映射文件 -->
+        <mapper resource="mapper/StudentMapper.xml"/>
+        <!-- 实验指导中的 t_a / A 示例骨架（保留了原示例，可按需删除） -->
+        <mapper resource="mapper/AMapper.xml"/>
+    </mappers>
+</configuration>

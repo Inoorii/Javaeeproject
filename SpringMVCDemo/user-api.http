@@ -1,0 +1,43 @@
+### 基础地址（部署到 Tomcat 后按实际端口调整）
+@baseUrl = http://localhost:8081/springmvcdemo
+
+### 1. GET 查询默认用户信息
+GET {{baseUrl}}/user/
+Accept: application/json
+
+### 2. POST 新增用户
+POST {{baseUrl}}/user/add
+Content-Type: application/json
+
+{
+  "realname": "测试用户",
+  "name": "test007",
+  "password": "123456",
+  "sex": "1"
+}
+
+### 3. PUT 更新用户（把 101 的 realname 改成"张三修改"）
+PUT {{baseUrl}}/user/update
+Content-Type: application/json
+
+{
+  "id": 101,
+  "realname": "张三修改",
+  "name": "zhangsan",
+  "password": "123456",
+  "sex": "1"
+}
+
+### 4. DELETE 删除指定ID用户
+DELETE {{baseUrl}}/user/101
+Accept: application/json
+
+### 5. POST 按条件查询并分页（查 name 含"张"的，第1页，每页2条）
+POST {{baseUrl}}/user/find
+Content-Type: application/json
+
+{
+  "name": "张",
+  "pageNum": 1,
+  "pageSize": 2
+}

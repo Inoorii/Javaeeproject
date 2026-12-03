@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+
+    <settings>
+        <setting name="logImpl" value="LOG4J" />
+    </settings>
+
+    <!-- 映射器配置：mapper位置由springmvc-config.xml中的
+         sqlSessionFactory的mapperLocations统一管理 -->
+</configuration>

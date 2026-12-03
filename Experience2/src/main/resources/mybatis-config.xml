@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+
+    <!--
+      注意（实验二的改动）：
+      1、<properties> 元素不再需要：数据库配置已移到 dbconfig.properties，
+         由 applicationContext.xml 的 <context:property-placeholder> 读取；
+      2、<environments> 元素不再需要：数据源、事务、SqlSession 全部由 Spring 容器管理。
+      两者若保留反而会与 Spring 的配置冲突，因此此处注释掉。
+    -->
+    <!-- <properties resource="db.properties"/> -->
+
+    <settings>
+        <!-- 打印查询语句：实验时想看到 SQL 可改成 STDOUT_LOGGING -->
+        <setting name="logImpl" value="NO_LOGGING"/>
+        <!-- 开启下划线转驼峰 -->
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+    </settings>
+
+    <!-- 实体类别名，XML 中可直接写 A / Student -->
+    <typeAliases>
+        <package name="usts.tp.cs2026.entity"/>
+    </typeAliases>
+
+    <!-- <environments> 已移到 applicationContext.xml 中的 dataSource -->
+
+    <!-- mapping 文件路径配置 -->
+    <mappers>
+        <mapper resource="mapper/AMapper.xml"/>
+        <mapper resource="mapper/StudentMapper.xml"/>
+    </mappers>
+
+</configuration>
